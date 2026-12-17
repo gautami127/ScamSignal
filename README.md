@@ -1,4 +1,4 @@
-# ScamSignal 🔐
+# ScamSignal🔐
 
 ### An Automated Malicious URL Detection & Security Analysis System.
 
@@ -121,19 +121,16 @@ ScamSignal/
 ```bash
 git clone https://github.com/gautami127/ScamSignal.git
 ```
-
 ### 2. Navigate to the project directory
 
 ```bash
 cd ScamSignal
 ```
-
 ### 3. Create a virtual environment
 
 ```bash
 python -m venv .venv
 ```
-
 ### 4. Activate the virtual environment
 
 For Windows PowerShell:
@@ -141,7 +138,6 @@ For Windows PowerShell:
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
-
 ### 5. Install project dependencies
 
 Install the Python packages required by the project:
@@ -149,7 +145,6 @@ Install the Python packages required by the project:
 ```bash
 pip install flask requests python-dotenv tldextract playwright
 ```
-
 ### 6. Configure environment variables
 
 Create a `.env` file in the project root directory.
@@ -163,7 +158,6 @@ Keep your API key private. Never upload the `.env` file to GitHub.
 ```bash
 playwright install chromium
 ```
-
 ### 8. Run the application
 
 ```bash
