@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ScamSignal | Stay Alert. Stay Protected.</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+          <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">Scam<span>Signal</span></div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#checker">Check URL</a>
+            <a href="#about">About</a>
+            <a href="#alerts">Threat Alerts</a>
+        </nav>
+
+        <a href="#checker" class="nav-button">Check a Link</a>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <p class="tagline">YOUR DIGITAL SAFETY COMPANION</p>
+
+    <h1>
+    Think Critically.
+    <span>Navigate Securely.</span>
+    </h1>
+
+            <p class="description">
+                ScamSignal helps you identify suspicious links,
+                report digital scams and stay informed about
+                online threats.
+            </p>
+
+            <a href="#checker" class="primary-button">
+                Check a Suspicious Link
+            </a>
+
+        </div>
+
+        <div class="hero-card">
+    <div class="shield">🛡️</div>
+    <h2>Recognize Risks. Prevent Threats.</h2>
+    <p>Awareness empowers proactive cyber defence.</p>
+</div>
+
+    </section>
+
+
+    <!-- URL Checker Section -->
+    <section class="checker-section" id="checker">
+
+        <p class="tagline">SAFELINK MODULE</p>
+
+        <h2>Is This Link Safe?</h2>
+
+        <p>
+            Enter a suspicious URL to prepare it for security analysis.
+            You don't need to open the link.
+        </p>
+
+        
+<form action="/analyze" method="POST">
+
+    <input
+    type="text"
+    id="url-input"
+    name="url"
+    placeholder="Enter a suspicious URL here..."
+    required
+>
+
+    <button type="submit">
+        Analyze URL
+    </button>
+
+</form>
+
+
+        <p id="result-message" class="result-message">
+    Your link will be analysed securely without opening it.
+</p>
+
+        <small>
+            Never enter passwords, OTPs or banking information here.
+        </small>
+
+    </section>
+
+
+    <!-- Features Section -->
+    <section class="features" id="about">
+
+        <p class="tagline">WHAT WE OFFER</p>
+
+        <h2>Your Safety, Our Priority</h2>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+                <div class="feature-icon">🔗</div>
+                <h3>SafeLink</h3>
+                <p>
+                    Examine suspicious URLs without directly
+                    opening them.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🚨</div>
+                <h3>ScamReport</h3>
+                <p>
+                    Report suspicious messages, websites
+                    and online fraud attempts.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📰</div>
+                <h3>ThreatWatch</h3>
+                <p>
+                    Stay updated with scam alerts and
+                    digital safety awareness.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer id="alerts">
+        <h2>ScamSignal</h2>
+        <p>Stay Vigilant. Stay Secure.</p>
+        
+</footer>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <footer class="site-footer">
+    <p>Crafted with precision by Gautami!</p>
+</footer>
+
+</body>
+</html>
+
+ 

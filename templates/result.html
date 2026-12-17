@@ -1,0 +1,656 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScamSignal | Threat Analysis</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+.share-report-button {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #111827;
+    font-size: 15px;
+    font-weight: 400;
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    cursor: pointer;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: 0.2s ease;
+}
+
+.share-report-button:hover {
+    background: #f1f5f9;
+    color: #000000;
+}
+
+.share-report-button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+.share-report-button i {
+    color: #000000;
+    font-size: 17px;
+    -webkit-text-stroke: 0.8px #000000;
+}
+
+
+</style>
+
+</head>
+
+<body class="report-page">
+
+<header class="report-nav">
+    <div class="logo">Scam<span>Signal</span></div>
+    <a href="/" class="report-back">← Back to Home</a>
+</header>
+
+<main class="report-main">
+
+    <div class="report-heading">
+        <div>
+            <p class="report-eyebrow">
+                SAFELINK / SECURITY INTELLIGENCE
+            </p>
+            <h1>URL Analysis Report</h1>
+            <p class="report-subtitle">
+                Security assessment of your submitted link.
+            </p>
+        </div>
+        <div class="report-label">ANALYSIS COMPLETE</div>
+    </div>
+
+    {% if error %}
+
+    <div class="report-panel">
+        <h2>Unable to analyze URL</h2>
+        <p>{{ error }}</p>
+    </div>
+
+    {% elif result %}
+
+    <!-- TARGET INFORMATION -->
+
+    <section class="url-preview">
+
+        <div class="url-icon"></div>
+
+        <div class="url-details">
+
+            <div class="target-info-item">
+                <span class="url-details-label">
+                    <i class="fas fa-link"></i> Submitted URL
+                </span>
+                <p>{{ result.url }}</p>
+            </div>
+
+            <div class="target-info-item">
+                <span class="url-details-label">
+                    <i class="fas fa-globe"></i> Domain Name
+                </span>
+                <p>{{ result.domain }}</p>
+            </div>
+
+            <div class="target-info-item">
+                <span class="url-details-label">
+                    <i class="fas fa-shield-halved"></i> Protocol
+                </span>
+                <p>{{ result.protocol }}</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- RISK OVERVIEW AND FINDINGS -->
+
+    <section class="report-grid">
+
+        <div class="risk-overview">
+
+            <span class="url-details-label">Overall Assessment</span>
+
+            <div class="risk-circle"
+                 style="--score: {{ result.score }}">
+
+                <div class="risk-circle-inner">
+                    <span class="risk-value">
+                        {{ result.score }}%
+                    </span>
+                    <span class="risk-total">RISK SCORE</span>
+                </div>
+
+            </div>
+
+            <div class="risk-divider"></div>
+
+            <p class="risk-caption">Detected Risk Level</p>
+
+            <h2 class="
+                {% if result.risk == 'High Risk' %}
+                    text-high
+                {% elif result.risk == 'Suspicious' or result.risk == 'Medium Risk' %}
+                    text-suspicious
+                {% else %}
+                    text-low
+                {% endif %}
+            ">
+                {{ result.risk }}
+            </h2>
+
+            <p class="risk-description">
+                {% if result.risk == 'High Risk' %}
+                    Multiple suspicious indicators were identified.
+                {% elif result.risk == 'Suspicious' or result.risk == 'Medium Risk' %}
+                    Some potentially suspicious indicators were identified.
+                {% else %}
+                    No major warning indicators were identified by the current checks.
+                {% endif %}
+            </p>
+
+        </div>
+
+        <!-- SECURITY FINDINGS -->
+
+        <div class="findings-panel">
+
+            <div class="findings-heading">
+                <div>
+                    <span class="url-details-label">Threat Intelligence</span>
+                    <h2>Security Findings</h2>
+                </div>
+
+                <span class="finding-count">
+                    {{ result.warnings|length }} FOUND
+                </span>
+            </div>
+
+            {% if result.warnings %}
+
+            <div class="findings-list">
+
+                {% for warning in result.warnings %}
+
+                <div class="finding-item">
+                    <span class="finding-icon">!</span>
+                    <div>
+                        <p>{{ warning }}</p>
+                        <small>Potential security indicator</small>
+                    </div>
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% else %}
+
+            <div class="no-findings">
+                <span>✓</span>
+                <p>No suspicious indicators detected.</p>
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+    
+<!-- URL REDIRECT ANALYSIS -->
+
+<section class="recommendation-panel redirect-analysis-panel">
+
+    <div class="recommendation-icon">
+        <i class="fas fa-route"></i>
+    </div>
+
+    <div class="redirect-analysis-content">
+
+        <span class="url-details-label">
+            LINK DESTINATION INTELLIGENCE
+        </span>
+
+        <h2>URL Redirect Analysis</h2>
+
+        <p class="domain-intelligence-subtitle">
+            Tracking redirections and identifying the final destination.
+        </p>
+
+        <div class="redirect-summary-grid">
+
+            <div class="redirect-info-item">
+                <span>
+                    <i class="fas fa-arrow-right-arrow-left"></i>
+                    Total Redirects
+                </span>
+                <strong>{{ result.redirect_count }}</strong>
+            </div>
+
+            <div class="redirect-info-item">
+                <span>
+                    <i class="fas fa-flag-checkered"></i>
+                    Final Protocol
+                </span>
+                <strong>
+                    {{ result.final_url.split('://')[0]|upper
+                       if '://' in result.final_url else 'Unavailable' }}
+                </strong>
+            </div>
+
+        </div>
+
+        <div class="redirect-destination">
+
+            <span>
+                <i class="fas fa-bullseye"></i>
+                Final Destination
+            </span>
+
+            <p>{{ result.final_url or result.url }}</p>
+
+        </div>
+
+        
+<div class="redirect-chain-section">
+
+    <h3>
+        <i class="fas fa-diagram-project"></i>
+        Redirect Chain
+    </h3>
+
+    {% if result.redirect_chain %}
+
+        <div class="redirect-chain-list">
+
+            <!-- START URL -->
+            <div class="redirect-chain-item">
+
+                <span class="redirect-step">START</span>
+
+                <p>{{ result.url }}</p>
+
+            </div>
+
+            {% for redirect in result.redirect_chain %}
+
+                <div class="redirect-chain-connector">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+
+                <!-- REDIRECT STATUS -->
+                <div class="redirect-chain-item">
+
+                    <span class="redirect-step redirect-status">
+                        HTTP {{ redirect.status_code }}
+                    </span>
+
+                    <p>{{ redirect.destination }}</p>
+
+                    {% if redirect.source.split('/')[2] != redirect.destination.split('/')[2] %}
+                        <small class="redirect-warning">
+                            <i class="fas fa-triangle-exclamation"></i>
+                            External domain redirect
+                        </small>
+                    {% endif %}
+
+                    {% if redirect.source.startswith('https://') and redirect.destination.startswith('http://') %}
+                        <small class="redirect-warning">
+                            <i class="fas fa-shield-halved"></i>
+                            HTTPS downgrade detected
+                        </small>
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+            <div class="redirect-chain-connector">
+                <i class="fas fa-arrow-down"></i>
+            </div>
+
+            <!-- FINAL DESTINATION -->
+            <div class="redirect-chain-item final-destination-item">
+
+                <span class="redirect-step">FINAL</span>
+
+                <p>{{ result.final_url }}</p>
+
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <div class="redirect-no-results">
+
+            <i class="fas fa-circle-check"></i>
+
+            <div>
+                <strong>No Redirects Detected</strong>
+
+                <p>
+                    The submitted URL did not redirect
+                    to another destination.
+                </p>
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+    </div>
+
+</section>
+
+    <!-- GOOGLE SAFE BROWSING VERIFICATION -->
+
+    <section class="recommendation-panel safe-browsing-panel">
+
+        <div class="recommendation-icon">
+            <i class="fas fa-shield-halved"></i>
+        </div>
+
+        <div class="safe-browsing-content">
+
+            <span class="url-details-label">
+                EXTERNAL THREAT INTELLIGENCE
+            </span>
+
+            <h2>Google Safe Browsing Verification</h2>
+
+            {% if result.threat_status == 'unsafe' %}
+
+                <div class="threat-status unsafe-status">
+                    <i class="fas fa-triangle-exclamation"></i>
+                    THREAT DETECTED
+                </div>
+
+                <p>{{ result.threat_message }}</p>
+
+                {% if result.threat_types %}
+
+                    <div class="threat-details">
+                        <strong>Detected Threat Categories</strong>
+
+                        {% for threat in result.threat_types %}
+                            <span class="threat-tag">
+                                {{ threat.replace('_', ' ') }}
+                            </span>
+                        {% endfor %}
+                    </div>
+
+                {% endif %}
+
+                <p class="verification-note">
+                    This URL has been identified by Google's
+                    threat intelligence database. Avoid interacting
+                    with the website.
+                </p>
+
+            {% elif result.threat_status == 'safe' %}
+
+                <div class="threat-status safe-status">
+                    <i class="fas fa-circle-check"></i>
+                    NO KNOWN THREATS FOUND
+                </div>
+
+                <p>{{ result.threat_message }}</p>
+
+                <p class="verification-note">
+                    Google Safe Browsing did not return any known
+                    threat matches. This does not guarantee that
+                    the website is completely safe.
+                </p>
+
+            {% else %}
+
+                <div class="threat-status unavailable-status">
+                    <i class="fas fa-circle-exclamation"></i>
+                    VERIFICATION UNAVAILABLE
+                </div>
+
+                <p>
+                    {{ result.threat_message or
+                    'Google Safe Browsing could not verify this URL.' }}
+                </p>
+
+                <p class="verification-note">
+                    The threat intelligence check could not be completed.
+                    Treat this URL with caution until verification is available.
+                </p>
+
+            {% endif %}
+
+            <div class="verification-source">
+                <i class="fas fa-database"></i>
+                Verification source: Google Safe Browsing API
+            </div>
+
+        </div>
+
+    </section>
+
+    
+<!-- COMPACT DOMAIN SECURITY CHECK -->
+
+{% if result.brand_impersonation or result.domain_indicators %}
+
+<section class="recommendation-panel domain-intelligence-panel">
+
+    <div class="recommendation-icon">
+        <i class="fas fa-shield-halved"></i>
+    </div>
+
+    <div class="domain-intelligence-content">
+
+        <span class="url-details-label">
+            ADDITIONAL SECURITY CHECKS
+        </span>
+
+        <h2>Domain Security Assessment</h2>
+
+        {% if result.brand_impersonation %}
+
+        <div class="domain-status-section">
+
+            <div class="threat-status unsafe-status">
+                <i class="fas fa-triangle-exclamation"></i>
+                POSSIBLE BRAND IMPERSONATION
+            </div>
+
+            <p>
+                This domain may be impersonating
+                <strong>{{ result.suspected_brand or 'a known brand' }}</strong>.
+                Verify its authenticity before interacting with it.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+        {% if result.domain_indicators %}
+
+        <div class="domain-indicators-list">
+
+            {% for indicator in result.domain_indicators %}
+
+            <div class="domain-indicator-item">
+                <i class="fas fa-circle-exclamation"></i>
+                <p>{{ indicator }}</p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+    <!-- SECURITY GUIDANCE -->
+
+    <section class="recommendation-panel">
+
+        <div class="recommendation-icon">🛡️</div>
+
+        <div>
+            <span class="url-details-label">Security Guidance</span>
+
+            <h2>Recommended Next Steps</h2>
+
+            {% if result.risk == 'High Risk' %}
+
+            <p>
+                Avoid interacting with this link.
+                Do not enter credentials or personal information.
+            </p>
+
+            {% elif result.risk == 'Suspicious' or result.risk == 'Medium Risk' %}
+
+            <p>
+                Verify the website's identity through an
+                independent trusted source before proceeding.
+            </p>
+
+            {% else %}
+
+            <p>
+                No major indicators were detected by our checks.
+                Continue browsing with caution.
+            </p>
+
+            {% endif %}
+        </div>
+
+    </section>
+
+    {% endif %}
+
+    <div class="report-actions">
+
+    <a href="/" class="analyze-again">
+        Analyze Another URL ↗
+    </a>
+
+    {% if result %}
+    <button
+        type="button"
+        class="share-report-button"
+        id="shareReportButton"
+        onclick="shareSecurityReport()"
+        title="Share Security Report"
+        aria-label="Share Security Report">
+
+       <i class="fa-regular fa-share-from-square"></i>
+
+    </button>
+    {% endif %}
+
+</div>
+    <p class="report-disclaimer">
+        ScamSignal provides preliminary URL analysis.
+        Results are not a guarantee of website safety.
+    </p>
+
+</main>
+
+{% if result %}
+<script>
+const reportData = {{ result | tojson }};
+
+async function shareSecurityReport() {
+
+    const button = document.getElementById("shareReportButton");
+
+    try {
+
+        button.disabled = true;
+
+        // Generate PDF through Flask backend
+        const response = await fetch("/share-report", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(reportData)
+        });
+
+        if (!response.ok) {
+            throw new Error("Unable to generate PDF report.");
+        }
+
+        const pdfBlob = await response.blob();
+
+        const reportFile = new File(
+            [pdfBlob],
+            "ScamSignal_Security_Report.pdf",
+            { type: "application/pdf" }
+        );
+
+        // Open native sharing interface
+        if (
+            navigator.share &&
+            navigator.canShare &&
+            navigator.canShare({ files: [reportFile] })
+        ) {
+
+            await navigator.share({
+                files: [reportFile],
+                title: "ScamSignal Security Report",
+                text: "Security analysis report generated using ScamSignal."
+            });
+
+        } else {
+
+            // Fallback: Download PDF
+            const pdfUrl = URL.createObjectURL(pdfBlob);
+
+            const link = document.createElement("a");
+            link.href = pdfUrl;
+            link.download = "ScamSignal_Security_Report.pdf";
+
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+
+            URL.revokeObjectURL(pdfUrl);
+        }
+
+    } catch (error) {
+
+        if (error.name !== "AbortError") {
+            alert("Unable to share the security report. Please try again.");
+            console.error(error);
+        }
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+}
+</script>
+{% endif %}
+
+
+</body>
+</html>
