@@ -214,25 +214,26 @@ Finolex Academy of Management & Technology.
 ## 📸 Application Preview
 
 ### 1. Homepage
-![ScamSignal Homepage](Homepage.png)
+![ScamSignal Homepage](Screenshots/Homepage.png)
 
 ### 2. Safe URL Detection
-![Safe URL Detection](Safe-url.png)
+![Safe URL Detection](Screenshots/Safe-url.png)
 
 ### 3. Suspicious URL Detection
-![Suspicious URL Detection](Suspicious-url.png)
+![Suspicious URL Detection](Screenshots/Suspicious-url.png)
 
 ### 4. Malicious URL Detection
-![Malicious URL Detection](Malicious-url.png)
+![Malicious URL Detection](Screenshots/Malicious-url.png)
 
 ### 5. Redirect Analysis
-![Redirect Analysis](Redirect-analysis.png)
+![Redirect Analysis](Screenshots/Redirect-analysis.png)
 
 ### 6. Security Analysis Report – Part 1
-![Analysis Report 1](Analysis-report1.png)
+![Analysis Report Part 1](Screenshots/Analysis-report1.png)
 
 ### 7. Security Analysis Report – Part 2
-![Analysis Report 2](Analysis-report2.png)
+![Analysis Report Part 2](Screenshots/Analysis-report2.png)
+
 
 ## 📌 Project Repository
 
