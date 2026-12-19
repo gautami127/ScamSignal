@@ -211,28 +211,28 @@ ScamSignal is an educational cybersecurity project and should not be treated as 
 
 Finolex Academy of Management & Technology.
 
-## Application Preview
+## 📸 Application Preview
 
 ### 1. Homepage
-![ScamSignal Homepage](screenshots/Homepage.png)
+![ScamSignal Homepage](Homepage.png)
 
 ### 2. Safe URL Detection
-![Safe URL Detection](screenshots/Safe-url.png)
+![Safe URL Detection](Safe-url.png)
 
 ### 3. Suspicious URL Detection
-![Suspicious URL Detection](screenshots/Suspicious-url.png)
+![Suspicious URL Detection](Suspicious-url.png)
 
 ### 4. Malicious URL Detection
-![Malicious URL Detection](screenshots/Malicious-url.png)
+![Malicious URL Detection](Malicious-url.png)
 
 ### 5. Redirect Analysis
-![Redirect Analysis](screenshots/Redirect-analysis.png)
+![Redirect Analysis](Redirect-analysis.png)
 
 ### 6. Security Analysis Report – Part 1
-![Analysis Report Part 1](screenshots/Analysis-report1.png)
+![Analysis Report 1](Analysis-report1.png)
 
 ### 7. Security Analysis Report – Part 2
-![Analysis Report Part 2](screenshots/Analysis-report2.png)
+![Analysis Report 2](Analysis-report2.png)
 
 ## 📌 Project Repository
 
