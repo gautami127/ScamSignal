@@ -98,7 +98,7 @@ ScamSignal/
 ├── static/
 │   ├── style.css
 │   ├── script.js
-│   └── favicon1.png
+│   
 │
 ├── Screenshots/
 │   ├── Homepage.png
