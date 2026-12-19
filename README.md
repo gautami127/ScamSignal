@@ -211,7 +211,7 @@ ScamSignal is an educational cybersecurity project and should not be treated as 
 
 Finolex Academy of Management & Technology.
 
-## Application Screenshots
+## Application Preview
 
 ### 1. Homepage
 ![ScamSignal Homepage](screenshots/Homepage.png)
