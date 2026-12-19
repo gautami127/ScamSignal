@@ -4,7 +4,7 @@
 
 ScamSignal is a Python-based web application designed to analyze URLs and identify potentially malicious or suspicious links before users interact with them.
 
-It combines URL analysis techniques, domain intelligence, redirect inspection, SSL verification and Google Safe Browsing threat intelligence to generate a security assessment with a risk score and detailed findings.
+It combines URL analysis techniques, domain intelligence, redirect inspection, SSL verification & Google Safe Browsing threat intelligence to generate a security assessment with a risk score and detailed findings.
 
 ## 🚀 Key Features
 
@@ -79,7 +79,10 @@ Examines domain-related security information, including:
 | Playwright               | PDF report generation           |
 | Socket / SSL             | DNS and certificate checks      |
 
+
 ## 📁 Repository Layout
+
+```text
 ScamSignal/
 │
 ├── app.py
@@ -112,9 +115,9 @@ ScamSignal/
 │
 ├── .gitignore
 └── README.md
+```
 
-
-## ⚙️ Installation and Setup
+## ⚙️ Installation & Setup
 
 ### Prerequisites
 
