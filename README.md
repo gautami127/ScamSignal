@@ -79,9 +79,7 @@ Examines domain-related security information, including:
 | Playwright               | PDF report generation           |
 | Socket / SSL             | DNS and certificate checks      |
 
-## 📁 Project Structure
-
-```text
+## 📁 Repository Layout
 ScamSignal/
 │
 ├── app.py
@@ -99,13 +97,22 @@ ScamSignal/
 │   ├── script.js
 │   └── favicon1.png
 │
+├── Screenshots/
+│   ├── Homepage.png
+│   ├── Safe-url.png
+│   ├── Suspicious-url.png
+│   ├── Malicious-url.png
+│   ├── Redirect-analysis.png
+│   ├── Analysis-report1.png
+│   └── Analysis-report2.png
+│
 ├── test_api.py
 ├── test_domain.py
 ├── test_threat.py
 │
 ├── .gitignore
 └── README.md
-```
+
 
 ## ⚙️ Installation and Setup
 
